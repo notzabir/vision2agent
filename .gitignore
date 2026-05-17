@@ -1,0 +1,22 @@
+node_modules/
+sample-app/node_modules/
+sample-app/.next/
+dist/
+*.log
+.env
+.env.local
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+
+# Local session artifacts (generated at runtime)
+vision2agent-*.png
+vision2agent-audio-*.wav
+.last-session.json
+.last-session.jpg
+.last-session.png
+
+# User-specific Cursor MCP path (use mcp.json.example)
+.cursor/mcp.json

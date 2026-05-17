@@ -1,0 +1,9 @@
+You received visual and/or voice context from vision2agent.
+
+1. Study the annotated screenshot — colored shapes mark what the user wants changed.
+2. Read the voice transcript (if present) for intent and wording.
+3. Map annotations to real UI elements in the codebase (components, CSS, layout).
+4. Implement the requested changes precisely; do not ignore marked regions.
+5. Summarize what you changed and which annotation/transcript cues you used.
+
+If the user cancelled or no screenshot was attached, ask what they want annotated.

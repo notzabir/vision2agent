@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "vision2agent": {
+      "command": "node",
+      "args": ["C:/absolute/path/to/vision2agent/dist/index.js"]
+    }
+  }
+}

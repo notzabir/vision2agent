@@ -1,0 +1,9 @@
+opencv-python>=4.9.0
+numpy>=1.26.0,<2.0.0
+mss>=9.0.0
+sounddevice>=0.5.0
+scipy>=1.11.0
+requests>=2.31.0
+SpeechRecognition>=3.10.0
+mediapipe>=0.10.0
+pygrabber>=0.1.9; sys_platform == "win32"

@@ -1,0 +1,106 @@
+#v2a-root {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483645;
+  pointer-events: none;
+}
+
+#v2a-toolbar {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483646;
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(18, 18, 22, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: #f2f2f2;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+}
+
+#v2a-toolbar button {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  background: #2a2a32;
+  color: #fff;
+}
+
+#v2a-toolbar button:hover {
+  background: #3a3a48;
+}
+
+#v2a-toolbar button.active {
+  background: #4f46e5;
+}
+
+#v2a-toolbar button.primary {
+  background: #059669;
+}
+
+#v2a-toolbar button.danger {
+  background: #b91c1c;
+}
+
+#v2a-toolbar select {
+  max-width: 200px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 7px 8px;
+  background: #2a2a32;
+  color: #fff;
+  font-size: 12px;
+}
+
+#v2a-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483645;
+  pointer-events: none;
+}
+
+#v2a-canvas.draw-mode {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+#v2a-cam-pip {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 200px;
+  height: 150px;
+  z-index: 2147483646;
+  border-radius: 10px;
+  border: 2px solid #4f46e5;
+  object-fit: cover;
+  display: none;
+  pointer-events: none;
+  background: #0f172a;
+  transform: scaleX(-1);
+}
+
+#v2a-cam-pip.v2a-cam-error {
+  border-color: #ef4444;
+}
+
+#v2a-hint {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 2147483646;
+  max-width: 320px;
+  padding: 8px 12px;
+  background: rgba(18, 18, 22, 0.88);
+  color: #e5e5e5;
+  border-radius: 8px;
+  font: 12px/1.4 system-ui, sans-serif;
+  pointer-events: none;
+}

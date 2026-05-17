@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>vision2agent camera test</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; padding: 24px; }
+    video { width: 320px; border-radius: 8px; border: 2px solid #4f46e5; display: block; margin: 16px 0; }
+    button { padding: 10px 16px; font-size: 16px; cursor: pointer; border-radius: 8px; border: none; background: #4f46e5; color: #fff; }
+    pre { background: #1e293b; padding: 12px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Webcam test</h1>
+  <p>If this works but Gestures does not, the issue is in the overlay — not your PC.</p>
+  <button type="button" id="go">Open camera</button>
+  <video id="v" autoplay playsinline muted></video>
+  <pre id="log">Click "Open camera" and allow permission.</pre>
+  <script>
+    document.getElementById('go').onclick = async () => {
+      const log = document.getElementById('log');
+      const v = document.getElementById('v');
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        v.srcObject = stream;
+        await v.play();
+        const track = stream.getVideoTracks()[0];
+        const s = track.getSettings();
+        log.textContent = 'OK — ' + (track.label || 'camera') + '\n' + JSON.stringify(s, null, 2);
+      } catch (e) {
+        log.textContent = e.name + ': ' + e.message;
+      }
+    };
+  </script>
+</body>
+</html>

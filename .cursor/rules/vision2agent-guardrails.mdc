@@ -1,0 +1,29 @@
+---
+description: Fail-safe rules for vision2agent — avoid breaking working paths when fixing or adding features.
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# vision2agent guardrails
+
+## Fail-safe first
+
+1. **Never break a working path to fix another.** Draw + voice + submit must keep working if browser camera fails.
+2. **One risky operation at a time.** Do not chain multiple `getUserMedia` calls, proxy restarts, or DOM rewrites in one flow.
+3. **Isolate new behavior.** Add functions/paths; avoid rewriting shared helpers unless necessary. Prefer `tryX()` that returns `{ ok, error }` over `throw` in user-facing flows.
+4. **Smallest diff.** Touch only files required for the task. No drive-by refactors.
+5. **Test the old path.** After overlay/proxy/camera changes: confirm toolbar loads on `127.0.0.1:9742`, Draw + Done → Speak still saves session.
+
+## Browser overlay
+
+- Proxy URL is **`http://127.0.0.1:9742`** — not `localhost:3000`.
+- Static assets under `/__v2a__/` must strip `?query` before reading files from disk.
+- Mount overlay on `#v2a-root` under `document.documentElement` (Next.js hydration removes `body` children).
+- **Camera**: max **one** `getUserMedia` per user click; retry only after 2s and only once. Hand tracking (MediaPipe) loads **after** camera preview works.
+- If browser camera fails: user uses **Draw** or `npm run gesture` (OpenCV desktop).
+
+## Python / desktop
+
+- OpenCV gesture uses `find_working_camera_index()` when index 0 fails.
+- Do not change `screen_canvas`, `audio_capture`, or MCP tool contracts without explicit need.

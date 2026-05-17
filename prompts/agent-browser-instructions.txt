@@ -1,0 +1,6 @@
+You received a browser overlay capture from vision2agent.
+
+1. Study the annotated screenshot — marks show what the user wants changed on their dev page.
+2. Use domNodes metadata to locate components (nav, buttons, headers) near the annotations.
+3. Edit the codebase for the proxied targetUrl app; match existing patterns.
+4. Explain which visual marks and DOM elements drove your changes.

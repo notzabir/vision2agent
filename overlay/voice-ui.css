@@ -1,0 +1,201 @@
+#v2a-voice-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 8, 14, 0.72);
+  backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+
+#v2a-voice-backdrop.active {
+  display: flex;
+  animation: v2a-fade-in 0.45s ease;
+}
+
+#v2a-voice-card {
+  width: min(420px, 92vw);
+  padding: 36px 28px 28px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(30, 30, 40, 0.95), rgba(18, 18, 28, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 0 0 1px rgba(99, 102, 241, 0.2),
+    0 24px 80px rgba(0, 0, 0, 0.55);
+  text-align: center;
+  color: #f4f4f5;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+#v2a-voice-orb {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 20px;
+}
+
+#v2a-voice-orb .ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(99, 102, 241, 0.45);
+  animation: v2a-pulse 2.2s ease-in-out infinite;
+}
+
+#v2a-voice-orb .ring:nth-child(2) {
+  animation-delay: 0.4s;
+  inset: -12px;
+  border-color: rgba(139, 92, 246, 0.35);
+}
+
+#v2a-voice-orb .ring:nth-child(3) {
+  animation-delay: 0.8s;
+  inset: -24px;
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+#v2a-voice-core {
+  position: absolute;
+  inset: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6 45%, #22d3ee);
+  box-shadow: 0 0 40px rgba(99, 102, 241, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.08s ease;
+}
+
+#v2a-voice-core svg {
+  width: 36px;
+  height: 36px;
+  fill: white;
+  opacity: 0.95;
+}
+
+#v2a-voice-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+#v2a-voice-sub {
+  font-size: 0.85rem;
+  color: #a1a1aa;
+  margin-bottom: 16px;
+}
+
+#v2a-voice-transcript {
+  min-height: 48px;
+  max-height: 100px;
+  overflow-y: auto;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #e4e4e7;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+#v2a-voice-transcript.empty {
+  color: #71717a;
+  font-style: italic;
+  text-align: center;
+}
+
+#v2a-voice-type {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.35);
+  color: #f4f4f5;
+  font: 0.9rem/1.4 system-ui, sans-serif;
+  resize: vertical;
+}
+
+#v2a-voice-type:focus {
+  outline: 2px solid #6366f1;
+  border-color: transparent;
+}
+
+#v2a-voice-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+#v2a-voice-actions button {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#v2a-voice-send {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #fff;
+}
+
+#v2a-voice-skip {
+  background: rgba(255, 255, 255, 0.08);
+  color: #d4d4d8;
+}
+
+#v2a-voice-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  height: 28px;
+  margin-bottom: 12px;
+}
+
+#v2a-voice-bars span {
+  width: 4px;
+  height: 8px;
+  border-radius: 2px;
+  background: linear-gradient(to top, #6366f1, #a78bfa);
+  animation: v2a-bar 0.6s ease-in-out infinite;
+}
+
+#v2a-voice-bars span:nth-child(2) { animation-delay: 0.1s; }
+#v2a-voice-bars span:nth-child(3) { animation-delay: 0.2s; }
+#v2a-voice-bars span:nth-child(4) { animation-delay: 0.15s; }
+#v2a-voice-bars span:nth-child(5) { animation-delay: 0.25s; }
+
+#v2a-voice-backdrop.sending #v2a-voice-title::after {
+  content: '…';
+  animation: v2a-dots 1s steps(3) infinite;
+}
+
+@keyframes v2a-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes v2a-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes v2a-bar {
+  0%, 100% { height: 8px; opacity: 0.5; }
+  50% { height: 24px; opacity: 1; }
+}
+
+@keyframes v2a-dots {
+  0% { content: ''; }
+  33% { content: '.'; }
+  66% { content: '..'; }
+  100% { content: '...'; }
+}
