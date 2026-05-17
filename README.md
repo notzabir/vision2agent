@@ -80,7 +80,7 @@ Works with **Cursor** and any MCP-compatible client over **stdio**.
 ### 1. Install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/vision2agent.git
+git clone https://github.com/notzabir/vision2agent.git
 cd vision2agent
 
 npm install
