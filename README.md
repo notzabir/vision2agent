@@ -4,6 +4,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+**Repository:** [github.com/notzabir/vision2agent](https://github.com/notzabir/vision2agent)
+
 **vision2agent** is an MCP server that connects visual feedback to your coding agent:
 
 - **Browser overlay** — proxy your local dev site, draw on the live UI, speak or type instructions
@@ -236,6 +238,7 @@ vision2agent/
 ├── overlay/                # Browser UI (JS/CSS)
 ├── python/                 # OpenCV, audio, gestures
 ├── sample-app/             # Next.js demo site
+├── vision2agent_website/   # Marketing site (deploy to Vercel)
 ├── scripts/                # CLI helpers
 ├── prompts/                # Agent instruction template
 └── dist/                   # Built output (npm run build)
@@ -318,3 +321,5 @@ npm run build        # production build
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+Developed by **Md Ahnaf Al Zabir** · [GitHub](https://github.com/notzabir)

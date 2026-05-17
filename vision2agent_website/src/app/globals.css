@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  --background: #06060b;
+  --foreground: #e8e8ef;
+  --muted: #9494a8;
+  --surface: #0c0c14;
+  --surface-elevated: #12121c;
+  --border: rgba(255, 255, 255, 0.08);
+  --teal: #2dd4bf;
+  --violet: #a78bfa;
+  --rose: #fb7185;
+  --amber: #fbbf24;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border: var(--border);
+  --color-teal: var(--teal);
+  --color-violet: var(--violet);
+  --color-rose: var(--rose);
+  --color-amber: var(--amber);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--teal) 35%, transparent);
+  color: white;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 70%);
+}
+
+.glow-teal {
+  box-shadow:
+    0 0 40px -12px color-mix(in srgb, var(--teal) 50%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.glow-violet {
+  box-shadow:
+    0 0 40px -12px color-mix(in srgb, var(--violet) 45%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #fff 0%, var(--teal) 45%, var(--violet) 85%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.border-gradient {
+  position: relative;
+  background: var(--surface-elevated);
+  border-radius: 1rem;
+}
+
+.border-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--teal) 60%, transparent),
+    color-mix(in srgb, var(--violet) 40%, transparent),
+    color-mix(in srgb, var(--rose) 30%, transparent)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+.shimmer-border {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--teal) 80%, transparent),
+    color-mix(in srgb, var(--violet) 80%, transparent),
+    transparent
+  );
+  background-size: 200% auto;
+  animation: shimmer 4s linear infinite;
+}

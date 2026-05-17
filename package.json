@@ -19,6 +19,12 @@
   },
   "keywords": ["mcp", "opencv", "screen", "audio", "agent"],
   "license": "MIT",
+  "author": "Md Ahnaf Al Zabir",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/notzabir/vision2agent.git"
+  },
+  "homepage": "https://github.com/notzabir/vision2agent#readme",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
     "http-proxy": "^1.18.1",
